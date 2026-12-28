@@ -274,3 +274,16 @@ text-decoration:underline;
     padding:17px;
   }
 }
+.property-actions a:first-child{
+  background:#594331 !important;
+  color:#ffffff !important;
+  border-color:#594331 !important;
+}
+
+.price{
+  color:#594331 !important;
+}
+
+.property h3{
+  color:#49382b !important;
+}
