@@ -45,9 +45,8 @@ $("cards").innerHTML=list.length?list.map(p=>`<article class="property"><div cla
 
 const avail=properties.filter(p=>p.status==="available");
 $("availableCount").textContent=avail.length;
-$("cityCount").textContent=new Set(avail.map(p=>p.zone).filter(Boolean)).size;
-$("fromPrice").textContent=avail.length?money(Math.min(...avail.map(p=>Number(p.price)) )):"—";
-}
+if($("cityCount"))$("cityCount").textContent=new Set(avail.map(p=>p.zone).filter(Boolean)).size;
+if($("fromPrice"))$("fromPrice").textContent=avail.length?money(Math.min(...avail.map(p=>Number(p.price)))):"—";}
 
 ["search","zone","bedroomsFilter","kind","maxPrice","petFriendly"].forEach(id=>$(id).addEventListener(id==="search"?"input":"change",render));
 $("clearFilters").onclick=()=>{
