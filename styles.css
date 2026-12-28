@@ -190,3 +190,87 @@ text-decoration:underline;
 .filter-field select {
   cursor: pointer;
 }
+/* TARJETAS AMA REAL ESTATE */
+
+.property{
+  background:#faf8f4;
+  border:1px solid #e8dfd3;
+  box-shadow:0 5px 20px rgba(75,55,35,.05);
+  transition:transform .25s ease,box-shadow .25s ease;
+}
+
+.property:hover{
+  transform:translateY(-4px);
+  box-shadow:0 12px 28px rgba(75,55,35,.10);
+}
+
+.property-image{
+  height:250px;
+  background-color:#e9e1d6;
+}
+
+.property-body{
+  padding:22px;
+}
+
+.property-meta{
+  color:#9a8067;
+  font-size:9px;
+  letter-spacing:1.5px;
+}
+
+.property h3{
+  color:#49382b;
+  font:500 24px "Playfair Display",serif;
+  margin:12px 0;
+}
+
+.property p{
+  color:#81776c;
+  line-height:1.8;
+}
+
+.price{
+  color:#634a34;
+  font-size:20px;
+}
+
+.price small{
+  color:#9b8d7d;
+}
+
+.chip{
+  background:#eee5d8;
+  color:#765d45;
+  border:1px solid #e5d8c7;
+  padding:7px 10px;
+}
+
+.property-actions a,
+.property-actions button{
+  border:1px solid #cdbba6;
+  background:#faf6ef;
+  color:#594735;
+  padding:12px 8px;
+  transition:background .2s ease;
+}
+
+.property-actions a:first-child{
+  background:#594331;
+  color:white;
+  border-color:#594331;
+}
+
+.property-actions a:hover{
+  background:#80654b;
+  color:white;
+}
+
+@media(max-width:480px){
+  .property-image{
+    height:230px;
+  }
+  .property-body{
+    padding:17px;
+  }
+}
