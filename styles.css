@@ -675,3 +675,9 @@ text-decoration:underline;
     padding: 8px 10px;
   }
 }
+.wa-icon {
+  color: #25D366;
+  font-size: 17px;
+  margin-right: 5px;
+  font-weight: bold;
+}
