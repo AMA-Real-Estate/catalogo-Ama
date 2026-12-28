@@ -500,3 +500,47 @@ text-decoration:underline;
     padding:10px 5px !important;
   }
 }
+/* ENCABEZADO DEL CATÁLOGO AMA */
+
+.section-heading{
+  align-items:flex-end;
+  margin-bottom:38px;
+  padding-bottom:22px;
+  border-bottom:1px solid #e7ded2;
+}
+
+.section-heading h2{
+  color:#49382b;
+  font:500 40px "Playfair Display",serif;
+  letter-spacing:-.5px;
+  margin:10px 0;
+}
+
+.section-heading .eyebrow{
+  color:#987c60;
+  letter-spacing:2.5px;
+  font-size:9px;
+}
+
+.section-heading .muted{
+  color:#948575;
+  font-size:12px;
+  letter-spacing:.3px;
+}
+
+.section-heading .outline{
+  border:1px solid #cdbba6;
+  color:#694f37;
+  background:#f8f3eb;
+  padding:12px 18px;
+}
+
+@media(max-width:600px){
+  .section-heading{
+    margin-bottom:25px;
+    padding-bottom:17px;
+  }
+  .section-heading h2{
+    font-size:32px;
+  }
+}
