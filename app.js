@@ -14,14 +14,53 @@ function imageUrl(url){if(!url)return "";const m=url.match(/drive\.google\.com\/
 async function load(){if(!db){$("cards").innerHTML='<div class="empty">El catálogo está preparado. Falta conectar Supabase: seguí los pasos del archivo INSTRUCCIONES.md.</div>';$("resultsCount").textContent="Configuración pendiente";return}
  const {data,error}=await db.from("properties").select("*").order("created_at",{ascending:false});
  if(error){$("cards").innerHTML=`<div class="empty">No se pudieron cargar las propiedades: ${esc(error.message)}</div>`;return}properties=data||[];render()}
-function render(){const term=$("search").value.toLowerCase(),city=$("city").value,kind=$("kind").value,category=$("category").value,max=Number($("maxPrice").value||Infinity);
- let list=properties.filter(p=>(showRented?p.status==="rented":p.status==="available")&&(!city||p.city===city)&&(!kind||p.kind===kind)&&(!category||p.category===category)&&Number(p.price)<=max&&(!term||[p.name,p.zone,p.city,p.description,(p.amenities||[]).join(" ")].join(" ").toLowerCase().includes(term))&&[...activeAmenities].every(a=>(p.amenities||[]).includes(a)));
- $("resultsCount").textContent=`${list.length} ${list.length===1?"propiedad":"propiedades"}`;$("viewMode").textContent=showRented?"Propiedades rentadas":"Disponibles";
- $("cards").innerHTML=list.length?list.map(p=>`<article class="property"><div class="property-image" style="background-image:url('${esc(imageUrl(p.cover_url)||"https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=80")}')">${p.badge?`<span class="tag">${esc(p.badge)}</span>`:""}</div><div class="property-body"><div class="property-meta">${esc(p.city)} · ${esc(p.zone)} · ${esc(p.kind)}${p.bedrooms?" · "+esc(p.bedrooms):""}</div><h3>${esc(p.name)}${p.unit?" · "+esc(p.unit):""}</h3><p>${esc(p.description||"Consultá para conocer más detalles.")}</p><div class="price">${money(p.price)} <small>${p.category==="vacacional"?"/ noche":"/ mes"}</small></div><div class="chips">${(p.amenities||[]).slice(0,5).map(a=>`<span class="chip">${esc(a)}</span>`).join("")}</div>${p.services?`<p>Incluye: ${esc(p.services)}</p>`:""}<div class="property-actions"><a target="_blank" rel="noreferrer" href="https://wa.me/${esc(p.whatsapp||cfg.WHATSAPP||"")}?text=${encodeURIComponent("Hola, me interesa "+p.name+" en "+p.zone+". ¿Me compartís más información?")}">Consultar</a>${p.maps_url?`<a target="_blank" rel="noreferrer" href="${esc(p.maps_url)}">Ubicación ↗</a>`:""}${p.photos_url?`<a target="_blank" rel="noreferrer" href="${esc(p.photos_url)}">Fotos ↗</a>`:""}</div>${isAdmin?`<div class="admin-actions"><button data-edit="${p.id}">Editar</button><button data-delete="${p.id}">Eliminar</button></div>`:""}</div></article>`).join(""):'<div class="empty">No encontramos propiedades con esos filtros. Probá modificar tu búsqueda.</div>';
- const avail=properties.filter(p=>p.status==="available");$("availableCount").textContent=avail.length;$("cityCount").textContent=new Set(avail.map(p=>p.city)).size;$("fromPrice").textContent=avail.length?money(Math.min(...avail.map(p=>Number(p.price)))):"—";
- const cities=[...new Set(properties.map(p=>p.city).filter(Boolean))];const current=$("city").value;$("city").innerHTML='<option value="">Todas las ciudades</option>'+cities.map(c=>`<option>${esc(c)}</option>`).join("");$("city").value=current}
-["search","city","kind","category","maxPrice"].forEach(id=>$(id).addEventListener(id==="search"?"input":"change",render));
-$("clearFilters").onclick=()=>{$("search").value="";$("city").value="";$("kind").value="";$("category").value="";$("maxPrice").value="";activeAmenities.clear();document.querySelectorAll(".amenity").forEach(b=>b.classList.remove("active"));render()};
+function render(){
+const term=$("search").value.toLowerCase();
+const zone=$("zone").value.toLowerCase();
+const bedrooms=$("bedroomsFilter").value;
+const kind=$("kind").value;
+const max=Number($("maxPrice").value||Infinity);
+const pet=$("petFriendly").value;
+const norm=s=>String(s||"").trim().toLowerCase();
+
+let list=properties.filter(p=>
+(showRented?p.status==="rented":p.status==="available")&&
+(!zone||norm(p.zone).includes(zone))&&
+(p.category==="largo")&&
+(!bedrooms||p.bedrooms===bedrooms)&&
+(!kind||p.kind===kind)&&
+Number(p.price)<=max&&
+(!pet||(p.amenities||[]).some(a=>norm(a)==="pet friendly"))&&
+(!term||[p.name,p.zone,p.city,p.description,(p.amenities||[]).join(" ")].join(" ").toLowerCase().includes(term))&&
+[...activeAmenities].every(a=>(p.amenities||[]).includes(a))
+);
+
+const order={"Estudio":0,"1 recámara":1,"2 recámaras":2,"3 recámaras":3,"4 recámaras":4};
+list.sort((a,b)=>(order[a.bedrooms]??99)-(order[b.bedrooms]??99)||Number(a.price)-Number(b.price));
+
+$("resultsCount").textContent=`${list.length} ${list.length===1?"propiedad":"propiedades"}`;
+$("viewMode").textContent=showRented?"Propiedades rentadas":"Disponibles";
+
+$("cards").innerHTML=list.length?list.map(p=>`<article class="property"><div class="property-image" style="background-image:url('${esc(imageUrl(p.cover_url)||"https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=80")}')">${p.badge?`<span class="tag">${esc(p.badge)}</span>`:""}</div><div class="property-body"><div class="property-meta">${esc(p.city)} · ${esc(p.zone)} · ${esc(p.kind)}${p.bedrooms?" · "+esc(p.bedrooms):""}</div><h3>${esc(p.name)}${p.unit?" · "+esc(p.unit):""}</h3><p>${esc(p.description||"Consultá para conocer más detalles.")}</p><div class="price">${money(p.price)} <small>/ mes</small></div><div class="chips">${(p.amenities||[]).slice(0,5).map(a=>`<span class="chip">${esc(a)}</span>`).join("")}</div>${p.services?`<p>Incluye: ${esc(p.services)}</p>`:""}<div class="property-actions"><a target="_blank" rel="noreferrer" href="https://wa.me/${esc(p.whatsapp||cfg.WHATSAPP||"")}?text=${encodeURIComponent("Hola, me interesa "+p.name+" en "+p.zone+". ¿Me compartís más información?")}">Consultar</a>${p.maps_url?`<a target="_blank" rel="noreferrer" href="${esc(p.maps_url)}">Ubicación ↗</a>`:""}${p.photos_url?`<a target="_blank" rel="noreferrer" href="${esc(p.photos_url)}">Fotos ↗</a>`:""}</div>${isAdmin?`<div class="admin-actions"><button data-edit="${p.id}">Editar</button><button data-delete="${p.id}">Eliminar</button></div>`:""}</div></article>`).join(""):'<div class="empty">No encontramos propiedades con esos filtros. Probá modificar tu búsqueda.</div>';
+
+const avail=properties.filter(p=>p.status==="available");
+$("availableCount").textContent=avail.length;
+$("cityCount").textContent=new Set(avail.map(p=>p.zone).filter(Boolean)).size;
+$("fromPrice").textContent=avail.length?money(Math.min(...avail.map(p=>Number(p.price)) )):"—";
+}
+
+["search","zone","bedroomsFilter","kind","maxPrice","petFriendly"].forEach(id=>$(id).addEventListener(id==="search"?"input":"change",render));
+$("clearFilters").onclick=()=>{
+$("search").value="";
+$("zone").value="";
+$("bedroomsFilter").value="";
+$("kind").value="";
+$("maxPrice").value="";
+$("petFriendly").value="";
+activeAmenities.clear();
+document.querySelectorAll(".amenity").forEach(b=>b.classList.remove("active"));
+render();
+};
 $("rentedToggle").onclick=()=>{showRented=!showRented;$("rentedToggle").textContent=showRented?"Ver disponibles":"Ver rentados";render()};
 $("adminOpen").onclick=()=>isAdmin?($("adminBar").classList.toggle("hidden")):$("authDialog").showModal();
 $("loginForm").onsubmit=async e=>{e.preventDefault();if(!db){$("loginError").textContent="Primero configurá Supabase en config.js.";return}const {error}=await db.auth.signInWithPassword({email:$("email").value,password:$("password").value});if(error){$("loginError").textContent="No se pudo iniciar sesión. Revisá tus datos.";return}isAdmin=true;$("authDialog").close();$("adminBar").classList.remove("hidden");render()};
