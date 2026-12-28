@@ -67,7 +67,24 @@ $("loginForm").onsubmit=async e=>{e.preventDefault();if(!db){$("loginError").tex
 $("logout").onclick=async()=>{await db?.auth.signOut();isAdmin=false;$("adminBar").classList.add("hidden");render()};
 $("addProperty").onclick=()=>openEditor();$("editorClose").onclick=$("cancelEdit").onclick=()=>$("editorDialog").close();
 function openEditor(p=null){$("propertyForm").reset();$("propertyId").value=p?.id||"";$("formTitle").textContent=p?"Editar propiedad":"Agregar propiedad";const fields={pName:"name",pUnit:"unit",pZone:"zone",pCity:"city",pKind:"kind",pBedrooms:"bedrooms",pPrice:"price",pDescription:"description",pAmenities:"amenities",pServices:"services",pPhotos:"photos_url",pCover:"cover_url",pMaps:"maps_url",pWhatsapp:"whatsapp",pCategory:"category",pStatus:"status",pBadge:"badge"};for(const [id,k] of Object.entries(fields)){let v=p?.[k]??(k==="city"?"Tulum":k==="kind"?"Departamento":k==="category"?"largo":k==="status"?"available":"");if(k==="amenities")v=(v||[]).join(", ");$(id).value=v} $("saveError").textContent="";$("editorDialog").showModal()}
-$("cards").addEventListener("click",async e=>{const edit=e.target.closest("[data-edit]"),del=e.target.closest("[data-delete]");if(edit){openEditor(properties.find(p=>p.id===edit.dataset.edit));}if(del&&confirm("¿Eliminar esta propiedad? Esta acción no se puede deshacer.")){const {error}=await db.from("properties").delete().eq("id",del.dataset.delete);if(error)alert(error.message);else load()}});
+$("cards").addEventListener("click",async e=>{
+const arrow=e.target.closest(".gallery-arrow");
+if(arrow){
+const box=arrow.closest(".property-image");
+const images=JSON.parse(box.dataset.images||"[]");
+if(!images.length)return;
+let index=Number(box.dataset.index||0);
+index=(index+(arrow.classList.contains("gallery-next")?1:-1)+images.length)%images.length;
+box.dataset.index=index;
+box.style.backgroundImage=url("${images[index]}");
+const count=box.querySelector(".gallery-count");
+if(count)count.textContent=${index+1} / ${images.length};
+return;
+}
+const edit=e.target.closest("[data-edit]"),del=e.target.closest("[data-delete]");
+if(edit){openEditor(properties.find(p=>p.id===edit.dataset.edit));}
+if(del&&confirm("¿Eliminar esta propiedad? Esta acción no se puede deshacer.")){const {error}=await db.from("properties").delete().eq("id",del.dataset.delete);if(error)alert(error.message);else load()}
+});
 $("propertyForm").onsubmit=async e=>{e.preventDefault();const id=$("propertyId").value;const row={name:$("pName").value,unit:$("pUnit").value,zone:$("pZone").value,city:$("pCity").value,kind:$("pKind").value,bedrooms:$("pBedrooms").value,price:Number($("pPrice").value),description:$("pDescription").value,amenities:$("pAmenities").value.split(",").map(x=>x.trim()).filter(Boolean),services:$("pServices").value,photos_url:$("pPhotos").value,cover_url:$("pCover").value,maps_url:$("pMaps").value,whatsapp:$("pWhatsapp").value,category:$("pCategory").value,status:$("pStatus").value,badge:$("pBadge").value};
  const result=id?await db.from("properties").update(row).eq("id",id):await db.from("properties").insert(row);if(result.error){$("saveError").textContent=result.error.message;return}$("editorDialog").close();await load()};
 (async()=>{if(db){const {data}=await db.auth.getSession();if(data.session){isAdmin=true;$("adminBar").classList.remove("hidden")}}await load()})();
