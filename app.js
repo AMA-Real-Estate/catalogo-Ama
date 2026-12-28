@@ -76,7 +76,7 @@ if(!images.length)return;
 let index=Number(box.dataset.index||0);
 index=(index+(arrow.classList.contains("gallery-next")?1:-1)+images.length)%images.length;
 box.dataset.index=index;
-box.style.backgroundImage=url("${images[index]}");
+box.style.backgroundImage=`url("${images[index]}")`;
 const count=box.querySelector(".gallery-count");
 if(count)count.textContent=${index+1} / ${images.length};
 return;
