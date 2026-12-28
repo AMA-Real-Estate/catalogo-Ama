@@ -691,3 +691,13 @@ text-decoration:underline;
     margin-right: 4px;
   }
 }
+@media (max-width: 800px) {
+  .stats {
+    position: relative;
+    z-index: 2;
+    margin-top: 25px;
+    padding-top: 25px;
+    padding-bottom: 30px;
+    background: #faf9f6;
+  }
+}
