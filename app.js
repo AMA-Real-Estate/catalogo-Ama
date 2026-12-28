@@ -78,7 +78,7 @@ index=(index+(arrow.classList.contains("gallery-next")?1:-1)+images.length)%imag
 box.dataset.index=index;
 box.style.backgroundImage=`url("${images[index]}")`;
 const count=box.querySelector(".gallery-count");
-if(count)count.textContent=${index+1} / ${images.length};
+if(count)count.textContent=`${index+1} / ${images.length}`;
 return;
 }
 const edit=e.target.closest("[data-edit]"),del=e.target.closest("[data-delete]");
