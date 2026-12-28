@@ -287,3 +287,32 @@ text-decoration:underline;
 .property h3{
   color:#49382b !important;
 }
+/* FOTOGRAFÍAS AMA REAL ESTATE */
+
+.property-image{
+  height:280px !important;
+  background-size:cover !important;
+  background-position:center !important;
+  background-repeat:no-repeat !important;
+  position:relative;
+  overflow:hidden;
+}
+
+.property{
+  overflow:hidden;
+}
+
+.property-image .tag{
+  background:#f4ecdf;
+  color:#594331;
+  padding:9px 13px;
+  font-size:9px;
+  letter-spacing:1px;
+  border:1px solid #e2d2bd;
+}
+
+@media(max-width:600px){
+  .property-image{
+    height:240px !important;
+  }
+}
