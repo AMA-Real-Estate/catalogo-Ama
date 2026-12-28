@@ -677,7 +677,9 @@ text-decoration:underline;
 }
 .wa-icon {
   color: #25D366;
-  font-size: 17px;
-  margin-right: 5px;
-  font-weight: bold;
+  width: 18px;
+  height: 18px;
+  vertical-align: middle;
+  margin-right: 6px;
+  fill: currentColor;
 }
