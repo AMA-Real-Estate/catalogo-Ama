@@ -61,10 +61,10 @@ $("cards").innerHTML = list.length
       <a target="_blank" rel="noreferrer" href="https://wa.me/${esc(p.whatsapp||cfg.WHATSAPP||"")}?text=${encodeURIComponent("Hola, me interesa "+p.name+" en "+p.zone+". ¿Me compartís más información?")}">
         Consultar por WhatsApp
       </a>
-      ${p.maps_url ? <a target="_blank" rel="noreferrer" href="${esc(p.maps_url)}">Ubicación ↗️</a> : ""}
-      ${p.photos_url ? <a target="_blank" rel="noreferrer" href="${esc(p.photos_url)}">Fotos ↗️</a> : ""}
+      ${p.maps_url ? `<a target="_blank" rel="noreferrer" href="${esc(p.maps_url)}">Ubicación ↗️</a>` : ""}
+      ${p.photos_url ? `<a target="_blank" rel="noreferrer" href="${esc(p.photos_url)}">Fotos ↗️</a>` : ""}
     </div>
-    ${isAdmin ? <div class="admin-actions"><button data-edit="${p.id}">Editar</button><button data-delete="${p.id}">Eliminar</button></div> : ""}
+    ${isAdmin ? `<div class="admin-actions"><button data-edit="${p.id}">Editar</button><button data-delete="${p.id}">Eliminar</button></div>` : ""}
   </div>
 </article>
 `).join("")
