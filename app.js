@@ -47,9 +47,8 @@ $("cards").innerHTML = list.length
   <div class="property-image"
     data-images='${esc(JSON.stringify((p.cover_url||"").split(/\r?\n/).map(u=>imageUrl(u.trim())).filter(Boolean).slice(0,5)))}'
     style="background-image:url('${esc(imageUrl((p.cover_url||"").split(/\r?\n/)[0]?.trim())||"https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=80")}')">
-    ${p.badge ? <span class="tag">${esc(p.badge)}</span> : ""}
-    ${(p.cover_url||"").split(/\r?\n/).filter(u=>u.trim()).length>1 ? <button type="button" class="gallery-arrow gallery-prev">‹</button><button type="button" class="gallery-arrow gallery-next">›</button><span class="gallery-count">1 / ${(p.cover_url||"").split(/\r?\n/).filter(u=>u.trim()).length}</span> : ""}
-  </div>
+  ${p.badge ? `<span class="tag">${esc(p.badge)}</span>` : ""}
+${(p.cover_url||"").split(/\r?\n/).filter(u=>u.trim()).length>1 ? `<button type="button" class="gallery-arrow gallery-prev">‹</button><button type="button" class="gallery-arrow gallery-next">›</button><span class="gallery-count">1 / ${(p.cover_url||"").split(/\r?\n/).filter(u=>u.trim()).length}</span>` : ""}</div>
   <div class="property-body">
     <div class="property-meta">${esc(p.city)} · ${esc(p.zone)} · ${esc(p.kind)}${p.bedrooms ? " · "+esc(p.bedrooms) : ""}</div>
     <h3>${esc(p.name)}${p.unit ? " · "+esc(p.unit) : ""}</h3>
