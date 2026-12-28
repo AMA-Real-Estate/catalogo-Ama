@@ -595,3 +595,83 @@ text-decoration:underline;
     align-items: center;
   }
 }
+/* MENU SUPERIOR AMA */
+.topbar {
+  height: 88px;
+  padding: 0 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #faf8f4;
+  border-bottom: 1px solid #e8dfd3;
+}
+
+.brand {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  text-decoration: none;
+}
+
+.brand-mark {
+  color: #49382b;
+  font-family: "Playfair Display", serif;
+  font-size: 29px;
+  letter-spacing: 4px;
+  line-height: 1;
+}
+
+.brand-sub {
+  color: #987c60;
+  font-size: 9px;
+  letter-spacing: 2.5px;
+}
+
+.topbar nav {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.topbar nav a {
+  color: #594735;
+  font-size: 11px;
+  letter-spacing: .8px;
+  text-decoration: none;
+  transition: color .2s ease;
+}
+
+.topbar nav a:hover {
+  color: #a18465;
+}
+
+.topbar nav .outline {
+  border: 1px solid #cdbba6;
+  background: transparent;
+  color: #594735;
+  padding: 10px 18px;
+  font-size: 10px;
+}
+
+@media(max-width: 600px) {
+  .topbar {
+    height: 76px;
+    padding: 0 5%;
+  }
+
+  .brand-mark {
+    font-size: 25px;
+  }
+
+  .topbar nav {
+    gap: 13px;
+  }
+
+  .topbar nav a {
+    font-size: 10px;
+  }
+
+  .topbar nav .outline {
+    padding: 8px 10px;
+  }
+}
