@@ -87,4 +87,4 @@ if(del&&confirm("¿Eliminar esta propiedad? Esta acción no se puede deshacer.")
 });
 $("propertyForm").onsubmit=async e=>{e.preventDefault();const id=$("propertyId").value;const row={name:$("pName").value,unit:$("pUnit").value,zone:$("pZone").value,city:$("pCity").value,kind:$("pKind").value,bedrooms:$("pBedrooms").value,price:Number($("pPrice").value),description:$("pDescription").value,amenities:$("pAmenities").value.split(",").map(x=>x.trim()).filter(Boolean),services:$("pServices").value,photos_url:$("pPhotos").value,cover_url:$("pCover").value,maps_url:$("pMaps").value,whatsapp:$("pWhatsapp").value,category:$("pCategory").value,status:$("pStatus").value,badge:$("pBadge").value};
  const result=id?await db.from("properties").update(row).eq("id",id):await db.from("properties").insert(row);if(result.error){$("saveError").textContent=result.error.message;return}$("editorDialog").close();await load()};
-(async()=>{if(db){const {data}=await db.auth.getSession();if(data.session){isAdmin=true;$("adminBar").classList.remove("hidden")}}await load()})();
+(async()=>{await load()})();
