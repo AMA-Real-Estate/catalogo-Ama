@@ -28,53 +28,81 @@
 </section>
 <section class="stats"><div><strong id="availableCount">—</strong><span>Propiedades disponibles</span></div><div><strong id="cityCount">—</strong><span>Ciudades</span></div><div><strong id="fromPrice">—</strong><span>Renta mensual desde</span></div></section>
 <section id="catalogo" class="catalog-section"><div class="section-heading"><div><p class="eyebrow">NUESTRA SELECCIÓN</p><h2>Propiedades en renta</h2><p class="muted">Encontrá el espacio ideal para tu próxima etapa.</p></div><button id="rentedToggle" class="outline">Ver rentados</button></div>
-<div class="filters">
-<label class="search">⌕ <input id="search" placeholder="Buscar propiedad..."></label>
+<div class="filter-panel">
+  <div class="filter-intro">
+    <span>ENCONTRÁ TU LUGAR EN TULUM</span>
+    <h3>Buscá tu próximo hogar</h3>
+  </div>
 
-<select id="zone">
-<option value="">Todas las zonas</option>
-<option value="Centro">Centro</option>
-<option value="Veleta">La Veleta</option>
-<option value="Aldea Zama">Aldea Zama</option>
-<option value="Tumben Kaa">Tumben Kaa</option>
-<option value="Riviera">Riviera</option>
-<option value="Región 15">Región 15</option>
-<option value="Región 8">Región 8</option>
-</select>
+  <div class="filters">
+    <label class="filter-field search-field">
+      <span>BUSCAR</span>
+      <input id="search" placeholder="Zona, propiedad...">
+    </label>
 
-<select id="bedroomsFilter">
-<option value="">Todas las recámaras</option>
-<option value="Estudio">Estudio</option>
-<option value="1 recámara">1 recámara</option>
-<option value="2 recámaras">2 recámaras</option>
-<option value="3 recámaras">3 recámaras</option>
-<option value="4 recámaras">4 recámaras</option>
-</select>
+    <label class="filter-field">
+      <span>ZONA</span>
+      <select id="zone">
+        <option value="">Todas las zonas</option>
+        <option value="Centro">Centro</option>
+        <option value="Veleta">La Veleta</option>
+        <option value="Aldea Zama">Aldea Zama</option>
+        <option value="Tumben Kaa">Tumben Kaa</option>
+        <option value="Riviera">Riviera</option>
+        <option value="Región 15">Región 15</option>
+        <option value="Región 8">Región 8</option>
+      </select>
+    </label>
 
-<select id="kind">
-<option value="">Todos los tipos</option>
-<option>Departamento</option>
-<option>Estudio</option>
-<option>Casa</option>
-<option>Villa</option>
-<option>Habitación</option>
-</select>
+    <label class="filter-field">
+      <span>RECÁMARAS</span>
+      <select id="bedroomsFilter">
+        <option value="">Todas</option>
+        <option value="Estudio">Estudio</option>
+        <option value="1 recámara">1 recámara</option>
+        <option value="2 recámaras">2 recámaras</option>
+        <option value="3 recámaras">3 recámaras</option>
+        <option value="4 recámaras">4 recámaras</option>
+      </select>
+    </label>
 
-<select id="maxPrice">
-<option value="">Cualquier precio</option>
-<option value="8000">Hasta $8,000</option>
-<option value="12000">Hasta $12,000</option>
-<option value="18000">Hasta $18,000</option>
-<option value="25000">Hasta $25,000</option>
-<option value="40000">Hasta $40,000</option>
-</select>
+    <label class="filter-field">
+      <span>TIPO</span>
+      <select id="kind">
+        <option value="">Todos los tipos</option>
+        <option>Departamento</option>
+        <option>Estudio</option>
+        <option>Casa</option>
+        <option>Villa</option>
+        <option>Habitación</option>
+      </select>
+    </label>
 
-<select id="petFriendly">
-<option value="">Todas las propiedades</option>
-<option value="si">Pet friendly</option>
-</select>
+    <label class="filter-field">
+      <span>PRECIO MÁXIMO</span>
+      <select id="maxPrice">
+        <option value="">Cualquier precio</option>
+        <option value="8000">Hasta $8,000</option>
+        <option value="12000">Hasta $12,000</option>
+        <option value="18000">Hasta $18,000</option>
+        <option value="25000">Hasta $25,000</option>
+        <option value="40000">Hasta $40,000</option>
+      </select>
+    </label>
 
-<button id="clearFilters" class="text-button">Limpiar</button>
+    <label class="filter-field">
+      <span>MASCOTAS</span>
+      <select id="petFriendly">
+        <option value="">Todas</option>
+        <option value="si">Pet friendly</option>
+      </select>
+    </label>
+
+    <div class="filter-buttons">
+      <button id="applyFilters" type="button">BUSCAR PROPIEDADES ↗</button>
+      <button id="clearFilters" class="text-button" type="button">Limpiar filtros</button>
+    </div>
+  </div>
 </div>
 <div class="amenities" id="amenityFilters"></div><div class="results-line"><span id="resultsCount">Cargando propiedades...</span><span id="viewMode"></span></div>
 <div id="cards" class="cards"><div class="empty">Conectando el catálogo…</div></div>
