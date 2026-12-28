@@ -32,6 +32,15 @@
 <label>Nombre del condominio / propiedad<input id="pName" required placeholder="Ej. Aldea Zama Residences"></label><label>Unidad (opcional)<input id="pUnit" placeholder="Ej. 301"></label>
 <label>Zona<input id="pZone" required placeholder="Ej. La Veleta"></label><label>Ciudad<input id="pCity" value="Tulum" readonly></label>
 <label>Tipo<select id="pKind"><option>Departamento</option><option>Estudio</option><option>Casa</option><option>Villa</option><option>Habitación</option></select></label><label>Precio (MXN)<input id="pPrice" type="number" min="0" required placeholder="12000"></label>
+<label>Recámaras
+<select id="pBedrooms">
+<option value="Estudio">Estudio</option>
+<option value="1 recámara">1 recámara</option>
+<option value="2 recámaras">2 recámaras</option>
+<option value="3 recámaras">3 recámaras</option>
+<option value="4 recámaras">4 recámaras</option>
+</select>
+</label>
 <label class="wide">Descripción<textarea id="pDescription" rows="3" placeholder="Describí la propiedad..."></textarea></label>
 <label class="wide">Amenidades <input id="pAmenities" placeholder="Alberca, Gym, Pet friendly (separadas por coma)"></label>
 <label class="wide">Servicios incluidos<input id="pServices" placeholder="Mantenimiento, agua..."></label>
