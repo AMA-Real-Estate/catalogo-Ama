@@ -453,3 +453,50 @@ text-decoration:underline;
   background:#e8dac8 !important;
   color:#594331 !important;
 }
+/* BOTONES AMA REAL ESTATE */
+
+.property-actions{
+  display:flex;
+  gap:9px;
+  margin-top:22px !important;
+}
+
+.property-actions a,
+.property-actions button{
+  flex:1;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  min-height:44px;
+  padding:12px 8px !important;
+  font-family:"DM Sans",sans-serif;
+  font-size:10px !important;
+  letter-spacing:.4px;
+  text-decoration:none;
+  border:1px solid #d9c9b5 !important;
+  background:#f5eee4 !important;
+  color:#634a34 !important;
+  border-radius:0 !important;
+}
+
+.property-actions a:first-child{
+  background:#594331 !important;
+  color:#fff !important;
+  border-color:#594331 !important;
+}
+
+.property-actions a:hover{
+  background:#80654b !important;
+  color:#fff !important;
+}
+
+@media(max-width:480px){
+  .property-actions{
+    gap:7px;
+  }
+  .property-actions a,
+  .property-actions button{
+    font-size:9px !important;
+    padding:10px 5px !important;
+  }
+}
