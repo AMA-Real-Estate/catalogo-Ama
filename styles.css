@@ -316,3 +316,79 @@ text-decoration:underline;
     height:240px !important;
   }
 }
+/* ACABADO EDITORIAL AMA */
+
+.cards{
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:32px;
+}
+
+.property{
+  border:1px solid #e9dfd2;
+  background:#fffdf9;
+  box-shadow:0 4px 18px rgba(70,50,30,.045);
+}
+
+.property-image{
+  height:270px !important;
+}
+
+.property-body{
+  padding:24px !important;
+}
+
+.property-meta{
+  margin-bottom:12px;
+  letter-spacing:1.7px;
+}
+
+.property h3{
+  font-size:25px !important;
+  line-height:1.3;
+  margin:10px 0 14px !important;
+}
+
+.property p{
+  font-size:12px;
+  line-height:1.9;
+}
+
+.price{
+  font-size:22px !important;
+  margin:20px 0 !important;
+}
+
+.chips{
+  gap:7px;
+  margin:16px 0 !important;
+}
+
+.chip{
+  padding:8px 11px !important;
+}
+
+.property-actions{
+  gap:10px;
+  margin-top:20px !important;
+}
+
+.property-actions a{
+  padding:13px 8px !important;
+}
+
+@media(max-width:800px){
+  .cards{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:18px;
+  }
+}
+
+@media(max-width:480px){
+  .cards{
+    grid-template-columns:1fr;
+    gap:22px;
+  }
+  .property-image{
+    height:250px !important;
+  }
+}
