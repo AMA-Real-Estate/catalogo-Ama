@@ -683,3 +683,11 @@ text-decoration:underline;
   margin-right: 6px;
   fill: currentColor;
 }
+@media (min-width: 769px) {
+  .property-actions .wa-icon {
+    width: 13px;
+    height: 13px;
+    vertical-align: middle;
+    margin-right: 4px;
+  }
+}
