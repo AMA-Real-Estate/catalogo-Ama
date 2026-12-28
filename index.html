@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Propiedades en renta en Tulum y Riviera Maya — AMA Real Estate">
+<title>AMA Real Estate | Catálogo de rentas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="#"><span class="brand-mark">AMA</span><span class="brand-sub">REAL ESTATE · TULUM</span></a>
+<nav><a href="#catalogo">Propiedades</a><a href="#contacto">Contacto</a><button id="adminOpen" class="outline small">Admin</button></nav></header>
+<main>
+<section class="hero"><div class="hero-copy"><p class="eyebrow">TULUM · QUINTANA ROO</p><h1>Encontrá tu próximo <em>hogar.</em></h1><p>Propiedades seleccionadas para vivir y disfrutar la Riviera Maya.</p><a class="dark-button" href="#catalogo">Explorar propiedades <span>↗</span></a></div><div class="hero-image"><div class="hero-note">AMA REAL ESTATE<br><small>Rentas · Riviera Maya</small></div></div></section>
+<section class="stats"><div><strong id="availableCount">—</strong><span>Propiedades disponibles</span></div><div><strong id="cityCount">—</strong><span>Ciudades</span></div><div><strong id="fromPrice">—</strong><span>Renta mensual desde</span></div></section>
+<section id="catalogo" class="catalog-section"><div class="section-heading"><div><p class="eyebrow">NUESTRA SELECCIÓN</p><h2>Propiedades en renta</h2><p class="muted">Encontrá el espacio ideal para tu próxima etapa.</p></div><button id="rentedToggle" class="outline">Ver rentados</button></div>
+<div class="filters"><label class="search">⌕ <input id="search" placeholder="Buscar edificio, zona o amenidad..."></label>
+<select id="city"><option value="">Todo Tulum</option></select><select id="category"><option value="">Todas las modalidades</option><option value="largo">Largo plazo</option><option value="vacacional">Vacacional</option></select><select id="kind"><option value="">Todos los tipos</option><option>Departamento</option><option>Estudio</option><option>Casa</option><option>Villa</option><option>Habitación</option></select>
+<select id="maxPrice"><option value="">Cualquier precio</option><option value="8000">Hasta $8,000</option><option value="12000">Hasta $12,000</option><option value="18000">Hasta $18,000</option><option value="25000">Hasta $25,000</option><option value="40000">Hasta $40,000</option></select>
+<button id="clearFilters" class="text-button">Limpiar</button></div>
+<div class="amenities" id="amenityFilters"></div><div class="results-line"><span id="resultsCount">Cargando propiedades...</span><span id="viewMode"></span></div>
+<div id="cards" class="cards"><div class="empty">Conectando el catálogo…</div></div>
+</section>
+<section id="contacto" class="contact"><p class="eyebrow">¿NO ENCONTRASTE LO QUE BUSCÁS?</p><h2>Hablemos de tu próximo hogar.</h2><p>Contanos qué necesitás y te ayudamos a encontrarlo.</p><a id="generalWhatsApp" class="light-button" href="https://wa.me/529845438962" target="_blank" rel="noreferrer">Contactar a AMA ↗</a> <a class="light-button" href="https://www.instagram.com/amarealestate25/" target="_blank" rel="noreferrer">Instagram ↗</a></section>
+</main>
+<footer><span>AMA REAL ESTATE</span><span>Tulum · Quintana Roo</span><span>© <span id="year"></span> AMA Real Estate</span></footer>
+
+<dialog id="authDialog"><form method="dialog" class="dialog-card" id="loginForm"><button class="close" aria-label="Cerrar">×</button><p class="eyebrow">ACCESO PRIVADO</p><h2>Administración</h2><p class="muted">Ingresá con el correo y contraseña de administrador.</p><label>Correo<input id="email" type="email" autocomplete="username" required></label><label>Contraseña<input id="password" type="password" autocomplete="current-password" required></label><p id="loginError" class="error"></p><button class="dark-button full" type="submit">Ingresar</button></form></dialog>
+<dialog id="editorDialog"><form id="propertyForm" class="dialog-card editor"><button type="button" class="close" id="editorClose">×</button><p class="eyebrow">PANEL ADMINISTRADOR</p><h2 id="formTitle">Agregar propiedad</h2><input type="hidden" id="propertyId">
+<div class="form-grid">
+<label>Nombre del condominio / propiedad<input id="pName" required placeholder="Ej. Aldea Zama Residences"></label><label>Unidad (opcional)<input id="pUnit" placeholder="Ej. 301"></label>
+<label>Zona<input id="pZone" required placeholder="Ej. La Veleta"></label><label>Ciudad<input id="pCity" value="Tulum" readonly></label>
+<label>Tipo<select id="pKind"><option>Departamento</option><option>Estudio</option><option>Casa</option><option>Villa</option><option>Habitación</option></select></label><label>Precio (MXN)<input id="pPrice" type="number" min="0" required placeholder="12000"></label>
+<label class="wide">Descripción<textarea id="pDescription" rows="3" placeholder="Describí la propiedad..."></textarea></label>
+<label class="wide">Amenidades <input id="pAmenities" placeholder="Alberca, Gym, Pet friendly (separadas por coma)"></label>
+<label class="wide">Servicios incluidos<input id="pServices" placeholder="Mantenimiento, agua..."></label>
+<label>Link de carpeta de fotos<input id="pPhotos" type="url" placeholder="https://drive.google.com/..."></label><label>Link de foto de portada<input id="pCover" type="url" placeholder="URL pública de imagen"></label>
+<label>Link de Google Maps<input id="pMaps" type="url" placeholder="https://maps.app.goo.gl/..."></label><label>WhatsApp (opcional)<input id="pWhatsapp" placeholder="529841234567"></label>
+<label>Modalidad<select id="pCategory"><option value="largo">Largo plazo</option><option value="vacacional">Vacacional</option></select></label><label>Estado<select id="pStatus"><option value="available">Disponible</option><option value="rented">Rentada</option></select></label>
+<label>Distintivo<select id="pBadge"><option value="">Ninguno</option><option value="Nuevo ingreso">Nuevo ingreso</option><option value="Bajo de precio">Bajo de precio</option><option value="Destacada">Destacada</option></select></label>
+</div><p id="saveError" class="error"></p><div class="form-actions"><button type="button" class="outline" id="cancelEdit">Cancelar</button><button class="dark-button" type="submit">Guardar propiedad</button></div></form></dialog>
+<div id="adminBar" class="admin-bar hidden"><span>Modo administrador activo</span><button id="addProperty" class="light-button">＋ Agregar propiedad</button><button id="logout" class="outline light-outline">Cerrar sesión</button></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script><script src="app.js"></script>
+</body></html>
