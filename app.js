@@ -10,7 +10,7 @@ $("amenityFilters").innerHTML=amenitiesList.map(a=>`<button class="amenity" data
 $("amenityFilters").addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b)return;const a=b.dataset.a;activeAmenities.has(a)?activeAmenities.delete(a):activeAmenities.add(a);b.classList.toggle("active");render()});
 function money(n){return Number(n||0).toLocaleString("es-MX",{style:"currency",currency:"MXN",maximumFractionDigits:0})}
 function esc(s=""){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function imageUrl(url){if(!url)return "";const m=url.match(/drive\.google\.com\/file\/d\/([^/]+)/);return m?`https://drive.google.com/uc?export=view&id=${m[1]}`:url}
+function imageUrl(url){if(!url)return "";const m=url.match(/drive\.google\.com\/file\/d\/([^/]+)/);return m?`https://drive.google.com/thumbnail?id=${m[1]}&sz=w1000`:url}
 async function load(){if(!db){$("cards").innerHTML='<div class="empty">El catálogo está preparado. Falta conectar Supabase: seguí los pasos del archivo INSTRUCCIONES.md.</div>';$("resultsCount").textContent="Configuración pendiente";return}
  const {data,error}=await db.from("properties").select("*").order("created_at",{ascending:false});
  if(error){$("cards").innerHTML=`<div class="empty">No se pudieron cargar las propiedades: ${esc(error.message)}</div>`;return}properties=data||[];render()}
