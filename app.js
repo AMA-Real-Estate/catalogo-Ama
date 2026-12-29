@@ -26,7 +26,7 @@ const norm=s=>String(s||"").trim().toLowerCase();
 let list=properties.filter(p=>
 (showRented?p.status==="rented":p.status==="available")&&
 (!zone||norm(p.zone).includes(zone))&&
-(p.category==="largo")&&
+(!p.category||p.category==="largo")&&
 (!bedrooms||p.bedrooms===bedrooms)&&
 (!kind||p.kind===kind)&&
 Number(p.price)<=max&&
@@ -54,8 +54,8 @@ ${(p.cover_url||"").split(/\r?\n/).filter(u=>u.trim()).length>1 ? `<button type=
     <h3>${esc(p.name)}${p.unit ? " · "+esc(p.unit) : ""}</h3>
     <p>${esc(p.description||"Consultá para conocer más detalles.")}</p>
     <div class="price">${money(p.price)} <small>/ mes</small></div>
-    <div class="chips">${(p.amenities||[]).slice(0,5).map(a=><span class="chip">${esc(a)}</span>).join("")}</div>
-    ${p.services ? <p>Incluye: ${esc(p.services)}</p> : ""}
+    <div class="chips">${(p.amenities||[]).slice(0,5).map(a=>`<span class="chip">${esc(a)}</span>`).join("")}.</div>
+    ${p.services ? `<p>Incluye: ${esc(p.services)}</p>` : ""}
     <div class="property-actions">
       <a target="_blank" rel="noreferrer" href="https://wa.me/${esc(p.whatsapp||cfg.WHATSAPP||"")}?text=${encodeURIComponent("Hola, me interesa "+p.name+" en "+p.zone+". ¿Me compartís más información?")}">
         Consultar por WhatsApp
